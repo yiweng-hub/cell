@@ -198,5 +198,32 @@
     "source": "https://dosw.gov.taipei/cp.aspx?n=70898293C7B4ABE5",
     "phoneSource": "https://dosw.gov.taipei/cp.aspx?n=C841CF887DAFD17F",
     "checkedDate": "2026-12-03"
+  },
+  {
+    "city": "基隆市",
+    "name": "社團法人中華民國士林靈糧堂社會福利協會",
+    "address": "基隆市信義區信一路57號3樓",
+    "phone": "02-2425-1360",
+    "serviceAreas": "",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "基隆市",
+    "name": "伊甸社會福利基金會",
+    "address": "基隆市中正區新豐街247號2樓",
+    "phone": "02-2465-1380",
+    "serviceAreas": "",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "基隆市",
+    "name": "基隆市樂晨社會福利協會",
+    "address": "基隆市中山區中山一路121號10樓",
+    "phone": "02-2428-0476 / 0909690851",
+    "serviceAreas": "",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   }
 ]
