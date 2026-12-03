@@ -1,35 +1,39 @@
 [
   {
     "city": "新竹縣",
-    "name": "士林靈糧堂社會福利協會",
+    "name": "竹北共融據點-社團法人中華民國士林靈糧堂社會福利協會",
     "address": "新竹縣竹北市嘉仁街186號",
     "phone": "03-5583129#11、#12",
     "serviceAreas": "竹北市",
-    "source": "https://longcare.hsinchu.gov.tw/cp.aspx?n=3585"
+    "source": "https://longcare.hsinchu.gov.tw/cp.aspx?n=3585",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "新竹縣",
-    "name": "福氣銀髮事業有限公司附設私立福氣居家長照機構",
+    "name": "竹東共融據點-福氣銀髮事業有限公司附設私立福氣居家長照機構",
     "address": "新竹縣竹東鎮中山里20鄰東寧路二段166號",
     "phone": "03-5100679",
     "serviceAreas": "竹東鎮、五峰鄉",
-    "source": "https://longcare.hsinchu.gov.tw/cp.aspx?n=3585"
+    "source": "https://longcare.hsinchu.gov.tw/cp.aspx?n=3585",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "新竹縣",
-    "name": "新竹縣福田社會福利協會",
+    "name": "湖口共融據點-新竹縣福田社會福利協會",
     "address": "新竹縣湖口鄉成功路326號",
     "phone": "03-5990879、03-5990679",
     "serviceAreas": "湖口鄉、新豐鄉",
-    "source": "https://longcare.hsinchu.gov.tw/cp.aspx?n=3585"
+    "source": "https://longcare.hsinchu.gov.tw/cp.aspx?n=3585",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "新竹縣",
-    "name": "威海樂活有限公司私立勝利社區長照機構",
+    "name": "橫山共融據點-威海樂活有限公司私立勝利社區長照機構",
     "address": "新竹縣橫山鄉九讚頭一之一號",
     "phone": "03-5931680",
     "serviceAreas": "尖石鄉、橫山鄉、芎林鄉",
-    "source": "https://longcare.hsinchu.gov.tw/cp.aspx?n=3585"
+    "source": "https://longcare.hsinchu.gov.tw/cp.aspx?n=3585",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "臺北市",
@@ -1499,6 +1503,105 @@
     "phone": "0836-22095或0836-252311轉8836",
     "address": "連江縣南竿鄉復興村216號",
     "serviceAreas": "南竿鄉、北竿鄉、莒光鄉、東引鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "新竹市",
+    "name": "財團法人老五老基金會(新竹市)",
+    "phone": "03-5779478#303~306",
+    "address": "300新竹市東區安康街5巷1號3樓",
+    "serviceAreas": "東區",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "新竹市",
+    "name": "財團法人新竹市杜華神父社會福利基金會(據點1)",
+    "phone": "03-5224153#304、360",
+    "address": "300新竹市北區崇禮里北大路373號",
+    "serviceAreas": "北區",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "新竹市",
+    "name": "財團法人新竹市杜華神父社會福利基金會(據點2)",
+    "phone": "03-5224153#362、363",
+    "address": "300新竹市香山區牛埔里牛埔南路13號",
+    "serviceAreas": "香山區",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "新竹縣",
+    "name": "寶山共融據點-新竹市心理健康促進協會",
+    "phone": "0912-768-210、0912-768-211",
+    "address": "新竹縣寶山鄉雙豐路188號",
+    "serviceAreas": "寶山鄉、北埔鄉、峨眉鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "新竹縣",
+    "name": "新埔共融據點-威海樂活有限公司私立勝利社區長照機構",
+    "phone": "03-5880669",
+    "address": "新竹縣新埔鎮福德街908號",
+    "serviceAreas": "新埔鎮、關西鎮",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "宜蘭縣",
+    "name": "財團法人宜蘭縣私立竹峖身心障礙養護院",
+    "phone": "03-9874661",
+    "address": "宜蘭縣礁溪鄉六結路149號",
+    "serviceAreas": "壯圍鄉、員山鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "宜蘭縣",
+    "name": "財團法人一粒麥子社會福利慈善事業基金會",
+    "phone": "03-9252401",
+    "address": "宜蘭市公園路455巷42號2樓",
+    "serviceAreas": "宜蘭市、大同鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "宜蘭縣",
+    "name": "天主教靈醫會醫療財團法人羅東聖母醫院",
+    "phone": "03-9544106分機8993、8994",
+    "address": "宜蘭縣羅東鎮中正南路160號",
+    "serviceAreas": "羅東鎮、五結鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "宜蘭縣",
+    "name": "財團法人耕莘健康管理專科學校附設宜蘭縣私立勁好園綜合長照機構",
+    "phone": "03-9891178分機7611、03-9892324",
+    "address": "宜蘭縣三星鄉尚武村健富路二段407號",
+    "serviceAreas": "冬山鄉、三星鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "宜蘭縣",
+    "name": "維揚診所",
+    "phone": "03-9611398",
+    "address": "宜蘭縣羅東鎮中山路四段11巷6號",
+    "serviceAreas": "蘇澳鎮、南澳鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "宜蘭縣",
+    "name": "財團法人宜蘭縣私立竹林養護院",
+    "phone": "03-9889357",
+    "address": "宜蘭縣礁溪鄉六結路151號",
+    "serviceAreas": "頭城鎮、礁溪鄉",
     "source": "",
     "sourceNote": "使用者提供，尚未核對官方名冊"
   }
