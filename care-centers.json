@@ -464,77 +464,113 @@
     "city": "彰化縣",
     "name": "財團法人切膚之愛社會福利慈善事業基金會",
     "serviceAreas": "彰化市(東區、北區)、芬園鄉",
-    "phone": "04-7238595分機4537",
-    "address": "",
+    "phone": "04-7238595#4537、#4538",
+    "address": "50051 彰化市博愛街53巷85號",
     "contact": "李晨瑜社工師",
     "email": "392660@cch.org.tw",
     "source": "",
-    "sourceNote": "使用者提供，地址未提供，尚未核對官方名冊"
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "彰化縣",
-    "name": "彰化縣白玉功德會",
+    "name": "社團法人彰化縣白玉功德會",
     "serviceAreas": "員林市(東區、南區)、大村鄉",
-    "phone": "04-8378009分機14、04-8397186",
-    "address": "",
+    "phone": "04-8378009#14、04-8397186",
+    "address": "51048 彰化縣員林市至平街50巷39號",
     "contact": "徐秀珠社工",
     "email": "Palyul520@gmail.com",
     "source": "",
-    "sourceNote": "使用者提供，地址未提供，尚未核對官方名冊"
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "彰化縣",
     "name": "有限責任彰化縣大愛照顧服務勞動合作社",
     "serviceAreas": "和美鎮、伸港鄉、線西鄉",
     "phone": "04-7559461",
-    "address": "",
+    "address": "彰化縣和美鎮彰美路五段391號",
     "contact": "鄭國康社工",
     "email": "daifamilycare@gmail.com",
     "source": "",
-    "sourceNote": "使用者提供，地址未提供，尚未核對官方名冊"
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "彰化縣",
     "name": "馨晴健康事業有限公司附設彰化縣私立馨晴居家長照機構",
     "serviceAreas": "二林鎮、大城鄉、芳苑鄉",
     "phone": "04-8282518",
-    "address": "",
+    "address": "52656 彰化縣埔心鄉義民村員鹿路二段222號1樓",
     "contact": "許均虹社工",
     "email": "tzugrapee@gmail.com",
     "source": "",
-    "sourceNote": "使用者提供，地址未提供，尚未核對官方名冊"
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "彰化縣",
     "name": "財團法人彰化縣私立葳群公益慈善事業基金會附設彰化縣私立葳群綜合長照機構",
     "serviceAreas": "永靖鄉、田尾鄉、北斗鎮",
     "phone": "04-8235699分機320",
-    "address": "",
+    "address": "彰化縣永靖鄉永福路二段216號",
     "contact": "李慈珊社工",
     "email": "weichunfoundation@yahoo.com.tw",
     "source": "",
-    "sourceNote": "使用者提供，地址未提供，尚未核對官方名冊"
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "彰化縣",
     "name": "衛生福利部彰化醫院附設二水綜合式服務類長期照顧服務機構",
     "serviceAreas": "田中鎮、二水鄉、社頭鄉、溪州鄉",
     "phone": "04-8795979",
-    "address": "",
+    "address": "彰化縣二水鄉二水村8鄰員集路三段647號2-3樓",
     "contact": "林玲伊社工",
     "email": "familycare3647@gmail.com",
     "source": "",
-    "sourceNote": "使用者提供，地址未提供，尚未核對官方名冊"
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   },
   {
     "city": "彰化縣",
-    "name": "財團法人老五老基金會",
+    "name": "財團法人老五老基金會鹿港服務中心",
     "serviceAreas": "鹿港鎮、埔鹽鄉",
     "phone": "04-7789319",
-    "address": "",
+    "address": "彰化縣鹿港鎮復興路582號",
     "contact": "佘怡臻社工、黃玟綺社工",
     "email": "ofofamilycare@gmail.com",
     "source": "",
-    "sourceNote": "使用者提供，地址未提供，尚未核對官方名冊"
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "彰化縣",
+    "name": "社團法人彰化縣喜樂小兒麻痺關懷協會附設彰化縣私立伯立歐居家長照機構",
+    "phone": "04-8925568",
+    "address": "52341 彰化縣埤頭鄉合興村彰水路三段399號",
+    "serviceAreas": "埤頭鄉、竹塘鄉、溪湖鎮",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "彰化縣",
+    "name": "彰化區-財團法人切膚之愛社會福利慈善事業基金會",
+    "phone": "04-7285420(分機2413、2410)",
+    "address": "彰化市博愛街53巷85號",
+    "serviceAreas": "彰化市(西區、南區)、花壇鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "彰化縣",
+    "name": "員林區-社團法人彰化縣白玉功德會",
+    "phone": "04-8397186",
+    "address": "彰化縣員林市新生里莒光路463號",
+    "serviceAreas": "員林市(西區、北區)、埔心鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
+  },
+  {
+    "city": "彰化縣",
+    "name": "福秀區-社團法人彰化縣啟智協進會",
+    "phone": "04-7760006",
+    "address": "彰化縣鹿港鎮彰鹿路五段2巷53號",
+    "serviceAreas": "福興鄉、秀水鄉",
+    "source": "",
+    "sourceNote": "使用者提供，尚未核對官方名冊"
   }
 ]
