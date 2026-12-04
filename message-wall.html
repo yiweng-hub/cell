@@ -43,6 +43,16 @@
 .note.paper-kraft{background:linear-gradient(135deg,#d2b28a,#b9946c)!important;color:#51402e}
 .note.paper-spiral{background-color:#f8f0df!important;background-image:radial-gradient(circle at 12px 12px,#b99b78 0 3px,transparent 3.8px),linear-gradient(#f8f0df,#f8f0df);background-size:24px 24px,auto;background-position:0 0,0 0;background-repeat:repeat-y,no-repeat;padding-left:42px}
 @media(max-width:520px){.paper-options{grid-template-columns:repeat(2,minmax(0,1fr))}.paper-sample{width:82px}}
+
+/* Simplified wall: remove left navigation and search controls */
+.room{grid-template-columns:minmax(0,1fr)!important}
+.wall-sidebar{display:none!important}
+.wall-main{padding-left:34px;padding-right:34px}
+.wall-heading{justify-content:flex-start}
+.wall-heading>div:first-child{margin-right:0}
+.wall-search{display:none!important}
+.wall-avatar{display:none!important}
+@media(max-width:760px){.wall-main{padding-left:12px;padding-right:12px}}
 </style></head><body>
 <header class="top"><a class="brand" href="index.html">CELL.</a><a href="index.html#support">回到支持與資源</a></header>
 <section class="intro"><div class="eyebrow">A LITTLE NOTE FOR SOMEONE</div><h1>心情留言牆</h1><p>留下 一點溫柔，讓心意被看見。<br>寫給正在照顧別人的人，也寫給努力生活的自己。</p></section>
