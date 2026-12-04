@@ -36,29 +36,16 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 .cell-intro{display:block;height:220svh;min-height:0;padding:0;overflow:visible;--p:0;--q:0}.intro-sticky{position:sticky;top:0;height:100svh;overflow:hidden;padding:100px 7vw 35px;display:flex;flex-direction:column;justify-content:space-between}.intro-stack{position:relative;display:grid;place-items:center;isolation:isolate;flex:1;min-height:0;animation:rise 1s both}.intro-main,.intro-layer{font-size:clamp(5rem,24vw,22rem);font-weight:950;line-height:.8;letter-spacing:-.085em;margin:0;grid-area:1/1;white-space:nowrap}.intro-main{z-index:2;transform:scale(calc(1 - var(--p)*.28));color:var(--green)}.intro-main span{color:var(--clay)}.intro-layer{color:var(--clay);opacity:.35;pointer-events:none}.intro-layer.l1{transform:translateY(calc(-.24em - var(--p)*.55em));opacity:calc(.28 - var(--p)*.22)}.intro-layer.l2{transform:translateY(calc(-.12em - var(--p)*.27em));opacity:calc(.55 - var(--p)*.45)}.intro-layer.l3{z-index:-1;transform:translateY(calc(.14em + var(--p)*.45em));color:#89947A;opacity:calc(.35 - var(--p)*.3)}.intro-message{text-align:center;position:relative;z-index:3;transform:translateY(calc(18px - var(--p)*18px));font-size:clamp(1.2rem,3vw,2.5rem)}.intro-message p{font-size:.85rem;margin:.5rem 0;color:var(--muted)}.intro-values{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;padding:22px 0;color:var(--muted);font-size:clamp(.7rem,1.3vw,1rem)}.intro-values span{opacity:clamp(0,calc((var(--q) - var(--i))*5),1);transform:translateY(calc(12px * (1 - var(--q))))}.intro-values span:nth-child(1){--i:0}.intro-values span:nth-child(2){--i:.18}.intro-values span:nth-child(3){--i:.36}.intro-values span:nth-child(4){--i:.54}.intro-sticky .scroll-cue{align-self:center}.intro-sticky .hero-top{gap:12px}.intro-sticky .hero-top span:last-child{text-align:right}@media(max-width:520px){.intro-sticky{padding:90px 5vw 24px}.intro-main,.intro-layer{font-size:25vw}.intro-values{gap:10px 16px}}@media(prefers-reduced-motion:reduce){.cell-intro{height:100svh}.intro-values span{opacity:1;transform:none}.intro-main,.intro-layer,.intro-message{transform:none}.intro-layer{display:none}}
 </style>
 <style>.timeline{position:relative;gap:14px;padding-left:34px;max-width:900px}.timeline:before{content:"";position:absolute;left:12px;top:25px;bottom:25px;width:4px;border-radius:4px;background:#DFA45D}.timeline .task{position:relative;min-height:178px;padding:12px 14px;display:grid;grid-template-columns:65px minmax(0,1fr) minmax(190px,40%);gap:14px;overflow:visible}.timeline .task:before{content:"";position:absolute;left:-30px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:#DFA45D;border:3px solid #F3EBDD}.task-art{display:block;width:100%;height:154px;min-height:154px;object-fit:contain;object-position:center;border-radius:10px;background:#eee5d8;mix-blend-mode:multiply}.timeline .task i{position:absolute;right:8px;top:5px;z-index:1}.timeline .task[aria-pressed=true]:before{background:#89947A}.timeline .task span{line-height:1.6}@media(max-width:520px){.timeline{padding-left:24px}.timeline:before{left:6px}.timeline .task:before{left:-25px}.timeline .task{grid-template-columns:minmax(0,1fr) 46%;gap:5px 10px;min-height:136px;padding:10px}.timeline .task b{grid-column:1}.timeline .task span{grid-column:1;grid-row:2}.task-art{grid-column:2;grid-row:1/3;width:100%;height:116px;min-height:116px}}</style><style>#voteStats{max-width:900px;margin:24px auto;padding:24px;background:#F3EBDD;border:1px solid #D8C8B2;border-radius:16px}#voteStats[hidden],#resetDay[hidden]{display:none}.vote-row{margin:12px 0}.vote-row>div:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.vote-track{height:12px;background:#E8D4B9;border-radius:8px;overflow:hidden;margin-top:6px}.vote-track>div{height:100%;background:#89947A;border-radius:8px}.task:disabled{opacity:1;cursor:default}</style><style>#knowledge .post-cover{display:block;aspect-ratio:4/5;background:var(--paper);overflow:hidden}#knowledge .post-cover img{display:block;width:100%;height:100%;object-fit:contain}#knowledge .post-cover:focus-visible{outline:3px solid #DFA45D;outline-offset:-3px}</style><style>.intro-sticky{isolation:isolate}.cell-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:calc(1 - var(--q,0))}.intro-sticky> :not(.cell-particles){position:relative;z-index:1}</style><style>.timeline .task-art{width:100%;height:auto;aspect-ratio:5.75 / 1;object-fit:contain;display:block;border-radius:8px;}</style><style>#quote[hidden]{display:none!important}.quote-reveal{animation:quoteReveal .65s ease both}@keyframes quoteReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}</style><style>#quote[hidden]{display:none!important}#drawQuote{display:block;width:100%;margin-top:24px;padding:16px 20px;border:0;border-radius:12px;background:#DFA45D;color:#302b24;font:inherit;font-weight:700;cursor:pointer}#quote:not([hidden]){display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:32px;background:#fff8e9;border:1px solid #d6b88e;border-radius:16px}#newQuote{width:auto!important;padding:10px 18px!important;border-radius:10px!important;white-space:nowrap}#quoteText{flex:1;min-width:180px}</style><style> .cell-extra{position:relative;isolation:isolate;overflow:hidden;background:#F3EBDD;color:#49463F}.cell-extra:before,.cell-extra:after{content:"";position:absolute;z-index:-1;border:2px solid #89947a55;border-radius:43% 57% 62% 38%;width:230px;height:180px;right:-65px;top:20px;transform:rotate(25deg)}.cell-extra:after{right:45px;top:100px;width:90px;height:75px;background:#dfa45d22}.mood-grid,.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:14px;margin:24px 0}.mood-grid button,.impact-grid div{border:1px solid #b6a48d;border-radius:18px;padding:20px;background:#fff8ec;color:#49463F;font:inherit}.mood-grid button{cursor:pointer}.mood-grid button[aria-pressed=true]{background:#E9C982}.mood-grid span,.impact-grid strong{display:block;font-size:2rem}.cell-marquee{overflow:hidden;background:#E8D4B9;padding:16px 0;color:#49463F}.cell-marquee div{white-space:nowrap;width:max-content;font-size:clamp(20px,4vw,42px);font-weight:700;animation:cellMarquee 24s linear infinite}@keyframes cellMarquee{to{transform:translateX(-50%)}}#readingProgress{position:fixed;top:0;left:0;height:4px;background:#DFA45D;width:0;z-index:9999}#backTop{position:fixed;bottom:20px;right:20px;z-index:999;border:1px solid #89947A;border-radius:50%;background:#F3EBDD;color:#49463F;width:44px;height:44px;cursor:pointer}.task[aria-pressed=true] i{animation:stamp .35s ease-out}@keyframes stamp{from{transform:scale(1.5);opacity:0}to{transform:scale(1);opacity:1}}#phoneButton:not(.lifted) .receiver{animation:ring 3s infinite;transform-origin:center}@keyframes ring{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-3deg)}95%{transform:rotate(3deg)}}#quizAnswerChoices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#quizAnswerChoices button{padding:10px;border:1px solid #89947A;border-radius:10px;background:#F3EBDD;color:#49463F;cursor:pointer}#quizAnswerChoices button[aria-pressed=true]{background:#E9C982} @media(prefers-reduced-motion:reduce){.cell-marquee div,.task i,#phoneButton .receiver{animation:none!important}}</style><link href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23E8D4B9%22/%3E%3Ctext x=%2232%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%2349463F%22%3EC%3C/text%3E%3C/svg%3E" rel="icon"/><style>.mood-grid .mood-face{display:block;width:100%;max-width:108px;aspect-ratio:216/206;object-fit:contain;margin:0 auto 8px;border-radius:12px;}</style><style>.care-finder{margin-top:32px;padding:clamp(16px,4vw,32px);border:1px solid #d8c8b1;border-radius:24px;background:#fffaf1}.care-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}.care-fields label{display:block}.care-fields input,.care-fields select{display:block;width:100%;padding:12px;border:1px solid #a89b89;border-radius:12px;background:white;color:inherit;font:inherit}.care-result{padding:16px;border:1px solid #e8d4b9;border-radius:16px;background:#fffaf1;overflow-wrap:anywhere}.care-result h3{font-size:1.1rem}.care-result p{margin:6px 0}.care-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.care-actions a{color:#59674d;text-decoration:underline}#careResults{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}</style><style>
-.message-universe{position:relative;overflow:hidden;padding:clamp(90px,12vw,160px) 8vw 100px;background:#eee5d6;color:#49463f}
-.message-universe:before,.message-universe:after{content:"";position:absolute;border:1px solid #89947a45;border-radius:50%;pointer-events:none}
-.message-universe:before{width:420px;height:420px;right:-180px;top:8%}
-.message-universe:after{width:260px;height:260px;left:-140px;bottom:4%}
-.message-universe-inner{max-width:1240px;margin:auto;position:relative;z-index:1}
-.universe-heading{max-width:720px;margin:0 auto 42px;text-align:center}
-.universe-heading h2{font-size:clamp(2rem,5.5vw,4.6rem);letter-spacing:-.055em;line-height:1.2;margin:18px 0;color:#49463f}
-.universe-heading p{color:#70695f;line-height:1.9}
-.particle-field{height:clamp(390px,55vw,610px);position:relative;overflow:hidden;border-radius:34px;background:radial-gradient(ellipse at 50% 48%,#fff9ed 0,#f4ead9 48%,#e9decc 100%);border:1px solid #d8c8b2;box-shadow:inset 0 0 80px #cbb99e30}
-#messageParticles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.particle-empty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;color:#8a7965;font-size:clamp(1rem,2vw,1.35rem);pointer-events:none;transition:opacity .5s}
-.particle-empty small{display:block;margin-top:10px;font-size:.78rem;color:#9a8c7a}
-.floating-messages{position:absolute;inset:0}
-.floating-message{position:absolute;max-width:min(290px,42%);padding:8px 12px;border:0;background:transparent;color:#61594d;font:inherit;font-size:clamp(.78rem,1.35vw,1rem);line-height:1.7;text-align:center;cursor:pointer;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .8s,transform .8s;text-shadow:0 1px 0 #fff9}
-.floating-message.visible{opacity:.88;transform:none}
-.floating-message:hover,.floating-message:focus-visible{opacity:1;color:#8a5b29;outline:none;transform:scale(1.04)}
-.floating-message:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#dca65d;box-shadow:0 0 16px 5px #dca65d55;left:50%;top:-7px}
-.particle-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#948674;font-size:.72rem;letter-spacing:.08em}
-.universe-wall-link{display:table;margin:30px auto 0;padding:13px 22px;border:1px solid #b9a68c;border-radius:99px;color:#625746;font-size:.86rem;transition:.2s}
-.universe-wall-link:hover{background:#49463f;color:#f3ebdd;border-color:#49463f}
-.universe-wall-link span{margin-left:8px}
-@media(max-width:600px){.message-universe{padding-left:5vw;padding-right:5vw}.particle-field{height:490px;border-radius:22px}.floating-message{max-width:48%;font-size:.78rem}.particle-hint{font-size:.65rem}}
-@media(prefers-reduced-motion:reduce){.floating-message,.particle-empty{transition:none}}
+
+/* Real visitor messages float within the homepage hero */
+.homepage-message-layer{position:absolute!important;inset:0;z-index:4!important;pointer-events:none;overflow:hidden}
+.homepage-floating-message{position:absolute;max-width:min(260px,24vw);padding:7px 10px 7px 22px;border:0;background:transparent;color:#746b5d;font:inherit;font-size:clamp(.68rem,.95vw,.9rem);line-height:1.65;text-align:left;cursor:pointer;pointer-events:auto;opacity:0;transform:translateY(12px) scale(.96);transition:opacity .8s ease,transform .8s ease;text-shadow:0 1px 0 #f3ebdd;overflow-wrap:anywhere}
+.homepage-floating-message.visible{opacity:.88;transform:none}
+.homepage-floating-message:hover,.homepage-floating-message:focus-visible{opacity:1;color:#8a5b29;outline:none}
+.homepage-floating-message:before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:#dca65d;box-shadow:0 0 13px 4px #dca65d66}
+.homepage-floating-message.expanded{z-index:8!important;max-width:min(330px,34vw);padding:12px 14px 12px 27px;border:1px solid #d9c7aa;border-radius:14px;background:#fff8e9eF;box-shadow:0 8px 24px #5a49301f;opacity:1}
+@media(max-width:600px){.homepage-floating-message{max-width:42vw;font-size:.66rem;padding:5px 6px 5px 17px}.homepage-floating-message.expanded{max-width:75vw}.homepage-floating-message:before{left:2px;top:12px;width:6px;height:6px}}
+@media(prefers-reduced-motion:reduce){.homepage-floating-message{transition:none}}
 </style>
 </head>
 <body><div aria-hidden="true" id="readingProgress"></div><button aria-label="返回頂端" id="backTop">↑</button>
@@ -69,7 +56,7 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 </header>
 <main>
 <section class="hero cell-intro" id="home">
-<div class="intro-sticky"><canvas aria-hidden="true" class="cell-particles"></canvas><div class="hero-top"><span>Care &amp; Emotion Listening Lab</span><span>For every caregiver</span></div>
+<div class="intro-sticky"><canvas aria-hidden="true" class="cell-particles"></canvas><div class="homepage-message-layer" id="homepageMessageLayer" aria-label="來自留言牆的心意" aria-live="polite"></div><div class="hero-top"><span>Care &amp; Emotion Listening Lab</span><span>For every caregiver</span></div>
 <div class="intro-stack"><div aria-hidden="true" class="intro-layer l1">CELL.</div><div aria-hidden="true" class="intro-layer l2">CELL.</div><h1 class="intro-main">CELL<span>.</span></h1><div aria-hidden="true" class="intro-layer l3">CELL.</div></div>
 <div class="intro-message"><strong>修復一個 CELL，守護一個家。</strong><p>我們是 CELL。</p></div>
 <div class="intro-values"><span>Connect · 連結</span><span>Empathize · 同理</span><span>Listen · 傾聽</span><span>Love · 愛</span></div>
@@ -82,22 +69,7 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 <p>我們相信，每一位照顧者都值得被理解、被傾聽，也值得擁有照顧自己的時間。當一個人被接住，改變就能從一個家庭開始。</p>
 </div><div class="orb"></div>
 </section>
-<section class="message-universe" id="messageUniverse" aria-labelledby="messageUniverseTitle">
-  <div class="message-universe-inner">
-    <div class="universe-heading">
-      <span class="eyebrow">A SHARED SPACE / 02</span>
-      <h2 id="messageUniverseTitle">有些心意，會在這裡相遇。</h2>
-      <p>滑動靠近這片微光，讓來自留言牆的真實心聲慢慢浮現。</p>
-    </div>
-    <div class="particle-field" id="particleField" aria-live="polite">
-      <canvas id="messageParticles" aria-hidden="true"></canvas>
-      <div class="particle-empty" id="particleEmpty">每一份心意，都值得被好好接住。<small>留言牆的新留言會在這裡化成微光。</small></div>
-      <div class="floating-messages" id="floatingMessages"></div>
-      <div class="particle-hint" id="particleHint">靠近微光，聽聽有人想說的話</div>
-    </div>
-    <a class="universe-wall-link" href="message-wall.html">前往心情留言牆，留下你的心意 <span>↗</span></a>
-  </div>
-</section>
+
 <section class="content cell-extra" id="checkin"><div class="eyebrow">HOW ARE YOU TODAY?</div><h2>今天的你，還好嗎？</h2><p>先不管其他人，感受一下此刻的自己。</p><div class="mood-grid" id="moodChoices"></div><p aria-live="polite" id="moodReply"></p><small>情緒覺察練習，不是心理評估；不儲存你的選擇。</small></section><div aria-hidden="true" class="cell-marquee"><div>CONNECT · EMPATHIZE · LISTEN · LOVE · CONNECT · EMPATHIZE · LISTEN · LOVE · </div></div><section class="content knowledge" id="knowledge">
 <div class="section-head fade-up"><div><div class="eyebrow">01 / CELL KNOWLEDGE</div><h2>照顧知識庫</h2></div><p>把複雜的照顧與心理健康知識，整理成容易理解的內容。從認識壓力開始，慢慢找到照顧自己的方法。</p></div>
 <div class="filters fade-up" id="filters"><button class="filter active" data-filter="all" type="button">全部內容</button><button class="filter" data-filter="照顧者的壓力" type="button">照顧者的壓力</button><button class="filter" data-filter="照顧者的迷思" type="button">照顧者的迷思</button><button class="filter" data-filter="壓力曲線、量表" type="button">壓力曲線、量表</button><button class="filter" data-filter="壓力調適方式" type="button">壓力調適方式</button></div>
@@ -218,19 +190,42 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
     if(!messages.length){empty.style.opacity="1";return;}
     empty.style.opacity="0";
     messages.forEach((item,i)=>{
-      const text=String(item.message||item.content||"").trim();
-      const el=document.createElement("button");el.type="button";el.className="floating-message";
-      el.textContent=text.length>92?text.slice(0,89)+"…":text;
-      const col=12+(i%4)*24+(Math.random()*7-3.5),row=14+(Math.floor(i/4)%4)*22+(Math.random()*8-4);
-      el.style.left=Math.max(3,Math.min(72,col))+"%";el.style.top=Math.max(8,Math.min(78,row))+"%";
-      el.setAttribute("aria-label","展開留言："+text);
+      const text=String(item.message||item.content<script>
+(()=>{
+  const API_URL="https://script.google.com/macros/s/AKfycby1sJABpDelb0P-3EbCvOcRV1dRYO7LZlJRkASUuvQG2rCM1YEpqvtoqFgrjXfRgpu71Q/exec";
+  const hero=document.getElementById("home");
+  const layer=document.getElementById("homepageMessageLayer");
+  if(!hero||!layer)return;
+  let active=false;
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const positions=[
+    {left:"4%",top:"22%"},{left:"77%",top:"24%"},
+    {left:"5%",top:"48%"},{left:"79%",top:"52%"},
+    {left:"13%",top:"70%"},{left:"72%",top:"72%"},
+    {left:"27%",top:"17%"},{left:"63%",top:"18%"},
+    {left:"24%",top:"78%"},{left:"66%",top:"80%"}
+  ];
+  function showMessages(list){
+    layer.replaceChildren();
+    const messages=list.filter(x=>x&&String(x.message||x.content||"").trim()).slice(0,20);
+    messages.forEach((item,i)=>{
+      const fullText=String(item.message||item.content||"").trim();
+      const el=document.createElement("button");
+      el.type="button";
+      el.className="homepage-floating-message";
+      el.textContent=fullText.length>58?fullText.slice(0,55)+"…":fullText;
+      const pos=positions[i%positions.length];
+      el.style.left=pos.left;
+      el.style.top=pos.top;
+      el.setAttribute("aria-label","展開留言："+fullText);
       el.title="點擊閱讀完整留言";
       el.addEventListener("click",()=>{
-        el.textContent=text;el.classList.toggle("expanded");
-        el.style.zIndex=el.classList.contains("expanded")?"3":"1";
+        const expanded=el.classList.toggle("expanded");
+        el.textContent=expanded?fullText:(fullText.length>58?fullText.slice(0,55)+"…":fullText);
+        el.setAttribute("aria-expanded",String(expanded));
       });
-      messageBox.append(el);
-      if(active)requestAnimationFrame(()=>setTimeout(()=>el.classList.add("visible"),i*95));
+      layer.append(el);
+      if(active)requestAnimationFrame(()=>setTimeout(()=>el.classList.add("visible"),reduceMotion?0:i*110));
     });
   }
   async function loadMessages(){
@@ -238,24 +233,18 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
       const response=await fetch(API_URL+"?action=list",{method:"GET",redirect:"follow",cache:"no-store"});
       if(!response.ok)throw new Error("HTTP "+response.status);
       const data=await response.json();
-      const list=Array.isArray(data)?data:(data.messages||data.data||[]);
-      showMessages(list);
+      showMessages(Array.isArray(data)?data:(data.messages||data.data||[]));
     }catch(error){
-      empty.innerHTML='留言正在整理中，稍後再來看看。<small>你也可以先到留言牆留下心意。</small>';
+      layer.setAttribute("aria-label","留言暫時無法載入");
     }
   }
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        active=true;resize();cancelAnimationFrame(raf);draw();
-        messageBox.querySelectorAll(".floating-message").forEach((el,i)=>setTimeout(()=>el.classList.add("visible"),i*95));
-      }else{active=false;cancelAnimationFrame(raf);}
+      active=entry.isIntersecting;
+      if(active)layer.querySelectorAll(".homepage-floating-message").forEach((el,i)=>setTimeout(()=>el.classList.add("visible"),reduceMotion?0:i*110));
     });
-  },{threshold:.18});
-  observer.observe(section);
-  window.addEventListener("resize",resize,{passive:true});
-  resize();loadMessages();
+  },{threshold:.15});
+  observer.observe(hero);
+  loadMessages();
 })();
 </script>
-<script src="care-search.js"></script></body>
-</html>
