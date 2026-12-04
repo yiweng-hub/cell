@@ -41,7 +41,9 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 .homepage-message-layer{position:absolute!important;inset:0;z-index:4!important;pointer-events:none;overflow:hidden}
 .homepage-floating-message{position:absolute;max-width:min(260px,24vw);padding:7px 10px 7px 22px;border:0;background:transparent;color:#746b5d;font:inherit;font-size:clamp(.68rem,.95vw,.9rem);line-height:1.65;text-align:left;cursor:pointer;pointer-events:auto;opacity:0;transform:translateY(12px) scale(.96);transition:opacity .8s ease,transform .8s ease;text-shadow:0 1px 0 #f3ebdd;overflow-wrap:anywhere}
 .homepage-floating-message.visible{opacity:.88;transform:none}
+.homepage-floating-message.fading{opacity:0;transform:translateY(-14px) scale(.97);pointer-events:none}
 .homepage-floating-message:hover,.homepage-floating-message:focus-visible{opacity:1;color:#8a5b29;outline:none}
+.homepage-floating-message.expanded{opacity:1;transform:none;pointer-events:auto}
 .homepage-floating-message:before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:#dca65d;box-shadow:0 0 13px 4px #dca65d66}
 .homepage-floating-message.expanded{z-index:8!important;max-width:min(330px,34vw);padding:12px 14px 12px 27px;border:1px solid #d9c7aa;border-radius:14px;background:#fff8e9eF;box-shadow:0 8px 24px #5a49301f;opacity:1}
 @media(max-width:600px){.homepage-floating-message{max-width:42vw;font-size:.66rem;padding:5px 6px 5px 17px}.homepage-floating-message.expanded{max-width:75vw}.homepage-floating-message:before{left:2px;top:12px;width:6px;height:6px}}
@@ -245,13 +247,28 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
       el.style.top=pos.top;
       el.setAttribute("aria-label","展開留言："+fullText);
       el.title="點擊閱讀完整留言";
+      let hideTimer=null,removeTimer=null;
+      const hide=()=>{
+        if(el.classList.contains("expanded"))return;
+        el.classList.add("fading");
+        el.classList.remove("visible");
+        removeTimer=setTimeout(()=>el.remove(),900);
+      };
       el.addEventListener("click",()=>{
         const expanded=el.classList.toggle("expanded");
         el.textContent=expanded?fullText:(fullText.length>58?fullText.slice(0,55)+"…":fullText);
         el.setAttribute("aria-expanded",String(expanded));
+        if(expanded){clearTimeout(hideTimer);clearTimeout(removeTimer);el.classList.remove("fading");el.classList.add("visible");}
+        else{hideTimer=setTimeout(hide,4200);}
       });
       layer.append(el);
-      if(active)requestAnimationFrame(()=>setTimeout(()=>el.classList.add("visible"),reduceMotion?0:i*110));
+      const reveal=()=>{
+        el.classList.remove("fading");
+        el.classList.add("visible");
+        hideTimer=setTimeout(hide,5200);
+      };
+      if(active)setTimeout(reveal,reduceMotion?0:i*850);
+      else el.dataset.pendingReveal="true";
     });
   }
   async function loadMessages(){
@@ -267,7 +284,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       active=entry.isIntersecting;
-      if(active)layer.querySelectorAll(".homepage-floating-message").forEach((el,i)=>setTimeout(()=>el.classList.add("visible"),reduceMotion?0:i*110));
+      if(active)layer.querySelectorAll('.homepage-floating-message[data-pending-reveal="true"]').forEach((el,i)=>{delete el.dataset.pendingReveal;setTimeout(()=>{if(!el.isConnected)return;el.classList.add("visible");setTimeout(()=>{if(!el.classList.contains("expanded")){el.classList.add("fading");el.classList.remove("visible");setTimeout(()=>el.remove(),900)}},5200)},reduceMotion?0:i*850)});
     });
   },{threshold:.15});
   observer.observe(hero);
