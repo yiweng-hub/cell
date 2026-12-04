@@ -73,7 +73,8 @@ async function apiPost(payload){
  const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'});
  const data=await response.json();if(!response.ok||data.success===false)throw new Error(data.message||'送出失敗');return data;
 }
-document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{chosen=b.dataset.color;document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));writingNote.className='writing-note '+chosen+' paper-'+selectedPaper});
+const noteColorValues={n1:'#f4dfa7',n2:'#ead5c0',n3:'#dce2d2',n4:'#f0c8d0',n5:'#eee8d8'};
+document.querySelectorAll('.swatch').forEach(b=>{b.type='button';b.onclick=()=>{chosen=b.dataset.color;document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));writingNote.className='writing-note '+chosen+' paper-'+selectedPaper;writingNote.style.backgroundColor=noteColorValues[chosen]||noteColorValues.n1;}});
 document.querySelectorAll('.paper-option').forEach(b=>b.onclick=()=>{selectedPaper=b.dataset.paper;document.querySelectorAll('.paper-option').forEach(x=>x.classList.toggle('selected',x===b));writingNote.classList.remove('paper-torn','paper-lined','paper-tag','paper-kraft','paper-spiral','paper-clip');writingNote.classList.add('paper-'+selectedPaper)});
 cabinetButton.onclick=()=>{const isOpen=cabinetTray.classList.toggle('open');cabinetButton.setAttribute('aria-expanded',String(isOpen));cabinetButton.querySelector('span').textContent=isOpen?'收起抽屜':'打開抽屜'};
 function makeSticker(parent,symbol,x=.5,y=.5,posted=false){
@@ -94,7 +95,7 @@ function wire(note){
  note.addEventListener('pointerup',end);note.addEventListener('pointercancel',end);
 }
 function renderNote(item,ownerToken){
- const note=document.createElement('article');note.className='note '+(item.color||'n1')+' paper-'+(item.paper||'torn');
+ const note=document.createElement('article');const noteColor=item.color||'n1';note.className='note '+noteColor+' paper-'+(item.paper||'torn');note.style.backgroundColor=noteColorValues[noteColor]||noteColorValues.n1;
  note.dataset.id=String(item.id||'');if(ownerToken)note.dataset.ownerToken=ownerToken;
  const x=Math.max(0,Math.min(.96,Number(item.x)||Math.random()*.8)),y=Math.max(0,Math.min(.8,Number(item.y)||Math.random()*.6));
  note.style.left=(x*wall.clientWidth)+'px';note.style.top=(y*wall.clientHeight)+'px';
