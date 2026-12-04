@@ -85,7 +85,16 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 @keyframes homepageNoteDrift{0%{opacity:0;transform:translate3d(0,18px,0) rotate(-2deg) scale(.96)}14%{opacity:.88}75%{opacity:.82}100%{opacity:0;transform:translate3d(12px,-38px,0) rotate(2deg) scale(1.02)}}
 @media(max-width:600px){.homepage-floating-message{max-width:43vw;padding:8px 10px;font-size:.7rem}.homepage-floating-message:nth-child(even){max-width:38vw}}
 @media(prefers-reduced-motion:reduce){.homepage-floating-message{animation:none;opacity:.82}}
-</style></head>
+</style>
+<style>
+.homepage-wall-section[hidden]{display:none!important}
+.homepage-wall-section{background:#eee5d8;padding-top:90px;padding-bottom:90px}
+.homepage-wall-section h2{font-size:clamp(2rem,5vw,4rem);color:#49463f;margin:16px 0}
+.homepage-wall-frame{width:100%;margin-top:30px;border:1px solid #d8c8b2;border-radius:20px;overflow:hidden;background:#f3ebdd;box-shadow:0 18px 45px #49463f12}
+.homepage-wall-frame iframe{display:block;width:100%;height:1500px;border:0;background:#f3ebdd}
+@media(max-width:700px){.homepage-wall-section{padding-left:4vw;padding-right:4vw}.homepage-wall-frame{border-radius:12px}.homepage-wall-frame iframe{height:1700px}}
+</style>
+</head>
 <body><div aria-hidden="true" id="readingProgress"></div><button aria-label="返回頂端" id="backTop">↑</button>
 <header class="nav" id="nav">
 <a class="brand" href="#home">CELL.</a>
@@ -125,6 +134,13 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 <div class="mood-note-footer"><small><span id="homeMoodCount">0</span>/180 字・匿名分享</small><button type="button" id="sendMoodNote">貼上心情便利貼</button></div>
 <p id="homeMoodStatus" aria-live="polite">寫好後，讓這份心情出現在大家的留言牆上。</p></div>
 </section>
+<section class="content homepage-wall-section" id="homepageWallSection" hidden>
+ <div class="eyebrow">A WALL OF KINDNESS / 03</div>
+ <h2>每一份心意，都值得被看見。</h2>
+ <p>你的心情已經留下來了。也來看看其他人想分享的話。</p>
+ <div class="homepage-wall-frame"><iframe id="homepageWallFrame" title="CELL 心情留言牆" loading="lazy"></iframe></div>
+</section>
+
 <div aria-hidden="true" class="cell-marquee"><div>CONNECT · EMPATHIZE · LISTEN · LOVE · CONNECT · EMPATHIZE · LISTEN · LOVE · </div></div><section class="content knowledge" id="knowledge">
 <div class="section-head fade-up"><div><div class="eyebrow">01 / CELL KNOWLEDGE</div><h2>照顧知識庫</h2></div><p>把複雜的照顧與心理健康知識，整理成容易理解的內容。從認識壓力開始，慢慢找到照顧自己的方法。</p></div>
 <div class="filters fade-up" id="filters"><button class="filter active" data-filter="all" type="button">全部內容</button><button class="filter" data-filter="照顧者的壓力" type="button">照顧者的壓力</button><button class="filter" data-filter="照顧者的迷思" type="button">照顧者的迷思</button><button class="filter" data-filter="壓力曲線、量表" type="button">壓力曲線、量表</button><button class="filter" data-filter="壓力調適方式" type="button">壓力調適方式</button></div>
@@ -315,7 +331,12 @@ document.querySelectorAll('.home-paper-option').forEach(option=>option.addEventL
 field.classList.add('paper-torn');
 field.addEventListener('input',()=>count.textContent=String(field.value.length));
 button.addEventListener('click',async()=>{const message=field.value.trim();if(!message){status.textContent='先寫下一句想分享的心情吧。';field.focus();return}button.disabled=true;status.textContent='正在把你的心情放上留言牆…';
-try{const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'wallCreate',message,color:'n1',paper:selectedPaper,x:.1+Math.random()*.72,y:.08+Math.random()*.55,decorations:[]}),redirect:'follow'});const data=await response.json();if(!response.ok||data.success===false)throw new Error(data.message||'張貼失敗');const item=data.note||data;if(item.id&&data.ownerToken){const tokens=JSON.parse(localStorage.getItem('cellWallOwnerTokens')||'{}');tokens[String(item.id)]=data.ownerToken;localStorage.setItem('cellWallOwnerTokens',JSON.stringify(tokens))}status.textContent='已成功張貼！正在為你打開心情留言牆…';window.location.href='message-wall.html?from=checkin#wall';
+try{const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'wallCreate',message,color:'n1',paper:selectedPaper,x:.1+Math.random()*.72,y:.08+Math.random()*.55,decorations:[]}),redirect:'follow'});const data=await response.json();if(!response.ok||data.success===false)throw new Error(data.message||'張貼失敗');const item=data.note||data;if(item.id&&data.ownerToken){const tokens=JSON.parse(localStorage.getItem('cellWallOwnerTokens')||'{}');tokens[String(item.id)]=data.ownerToken;localStorage.setItem('cellWallOwnerTokens',JSON.stringify(tokens))}status.textContent='已成功張貼！留言牆已在下方為你展開。';button.disabled=true;
+const wallSection=document.getElementById('homepageWallSection'),wallFrame=document.getElementById('homepageWallFrame');
+wallSection.hidden=false;
+wallFrame.onload=()=>{try{const doc=wallFrame.contentDocument;const h=doc.documentElement.scrollHeight;wallFrame.style.height=Math.max(1100,h+20)+'px'}catch(e){}};
+wallFrame.src='message-wall.html?embedded=1&v=6d1acf55#wall';
+setTimeout(()=>wallSection.scrollIntoView({behavior:'smooth',block:'start'}),120);
 }catch(error){status.textContent='目前無法張貼，請稍後再試。你的文字仍保留在這裡。';button.disabled=false}});
 })();
 </script>
