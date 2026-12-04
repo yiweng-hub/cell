@@ -59,6 +59,25 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 .mood-note-footer button:disabled{opacity:.55;cursor:wait}
 #homeMoodStatus{margin:14px 0 0;color:#817663;font-size:.9rem}
 @media(max-width:520px){.mood-note-footer{align-items:stretch;flex-direction:column}.mood-note-footer button{width:100%}}
+</style><style>
+.home-paper-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:490px;margin:12px 0 24px}
+.home-paper-option{border:1px solid #e1d5c5;background:#fffaf4;border-radius:12px;padding:9px 7px 7px;cursor:pointer;color:#665a4b;transition:.18s}
+.home-paper-option.selected{border:2px solid #bd8950;background:#f7eddf;box-shadow:0 3px 10px #80634218}
+.home-paper-sample{display:block;width:70px;height:52px;margin:0 auto 6px;background:#f4e7cf;box-shadow:2px 4px 6px #5b483522;position:relative}
+.home-paper-option small{font-size:.75rem}
+.home-paper-sample.sample-torn{clip-path:polygon(2% 4%,98% 1%,96% 88%,86% 92%,74% 89%,62% 95%,49% 90%,36% 96%,23% 91%,5% 94%)}
+.home-paper-sample.sample-lined{background:repeating-linear-gradient(to bottom,#f8f0df 0 10px,#d9c8ad 11px,#f8f0df 12px)}
+.home-paper-sample.sample-tag{clip-path:polygon(0 22%,24% 0,100% 0,100% 100%,24% 100%,0 78%)}
+.home-paper-sample.sample-kraft{background:#c9a77e;border:1px solid #b18c63}
+.home-paper-sample.sample-spiral{background:radial-gradient(circle at 6px 8px,#b99b78 0 2px,transparent 2.7px) 0 0/12px 12px,#f8f0df}
+.home-paper-sample.sample-clip:before{content:"";position:absolute;top:-7px;right:10px;width:10px;height:20px;border:2px solid #a58a65;border-radius:8px}
+.home-paper-sample.sample-clip{background:#f8f0df;border:1px solid #e3d4bd}
+#homeMoodMessage.paper-torn{clip-path:polygon(1% 2%,98% 0,99% 88%,91% 91%,81% 89%,70% 94%,59% 90%,48% 95%,36% 90%,25% 94%,13% 90%,2% 94%)}
+#homeMoodMessage.paper-lined{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,#ad987d38 28px,#ad987d38 29px,transparent 30px)}
+#homeMoodMessage.paper-tag{clip-path:polygon(0 15%,17% 0,100% 0,100% 100%,17% 100%,0 85%)}
+#homeMoodMessage.paper-kraft{background-color:#c9a77e}
+#homeMoodMessage.paper-spiral{background-image:radial-gradient(circle at 8px 8px,#b99b7880 0 2px,transparent 2.7px)}
+#homeMoodMessage.paper-clip{border-top:5px solid #b99b78}
 </style></head>
 <body><div aria-hidden="true" id="readingProgress"></div><button aria-label="返回頂端" id="backTop">↑</button>
 <header class="nav" id="nav">
@@ -86,7 +105,16 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 <section class="content mood-note-section" id="moodNote">
 <div class="eyebrow">LEAVE A LITTLE NOTE / 02</div><h2>留一張心情便利貼</h2>
 <p>不需要整理好情緒，也不用想著該怎麼說。把此刻想說的話留下來，讓你的心情有個地方安放。</p>
-<div class="mood-note-card"><label for="homeMoodMessage">寫下此刻的心情</label><textarea id="homeMoodMessage" maxlength="180" placeholder="今天的我，想說……"></textarea>
+<div class="mood-note-card"><label>選擇喜歡的便利貼樣式</label>
+<div class="home-paper-options" role="group" aria-label="選擇便利貼樣式">
+<button type="button" class="home-paper-option selected" data-paper="torn" aria-pressed="true"><span class="home-paper-sample sample-torn"></span><small>撕邊紙</small></button>
+<button type="button" class="home-paper-option" data-paper="lined" aria-pressed="false"><span class="home-paper-sample sample-lined"></span><small>橫線信紙</small></button>
+<button type="button" class="home-paper-option" data-paper="tag" aria-pressed="false"><span class="home-paper-sample sample-tag"></span><small>吊牌紙</small></button>
+<button type="button" class="home-paper-option" data-paper="kraft" aria-pressed="false"><span class="home-paper-sample sample-kraft"></span><small>牛皮紙</small></button>
+<button type="button" class="home-paper-option" data-paper="spiral" aria-pressed="false"><span class="home-paper-sample sample-spiral"></span><small>活頁紙</small></button>
+<button type="button" class="home-paper-option" data-paper="clip" aria-pressed="false"><span class="home-paper-sample sample-clip"></span><small>夾紙</small></button>
+</div>
+<label for="homeMoodMessage">寫下此刻的心情</label><textarea id="homeMoodMessage" maxlength="180" placeholder="今天的我，想說……"></textarea>
 <div class="mood-note-footer"><small><span id="homeMoodCount">0</span>/180 字・匿名分享</small><button type="button" id="sendMoodNote">貼上心情便利貼</button></div>
 <p id="homeMoodStatus" aria-live="polite">寫好後，讓這份心情出現在大家的留言牆上。</p></div>
 </section>
@@ -270,9 +298,17 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 </script><script>
 (()=>{const field=document.getElementById('homeMoodMessage'),count=document.getElementById('homeMoodCount'),button=document.getElementById('sendMoodNote'),status=document.getElementById('homeMoodStatus');if(!field||!count||!button||!status)return;
 const API_URL="https://script.google.com/macros/s/AKfycby1sJABpDelb0P-3EbCvOcRV1dRYO7LZlJRkASUuvQG2rCM1YEpqvtoqFgrjXfRgpu71Q/exec";
+let selectedPaper='torn';
+const paperFieldClasses=['paper-torn','paper-lined','paper-tag','paper-kraft','paper-spiral','paper-clip'];
+document.querySelectorAll('.home-paper-option').forEach(option=>option.addEventListener('click',()=>{
+ selectedPaper=option.dataset.paper;
+ document.querySelectorAll('.home-paper-option').forEach(item=>{const active=item===option;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active))});
+ field.classList.remove(...paperFieldClasses);field.classList.add('paper-'+selectedPaper);
+}));
+field.classList.add('paper-torn');
 field.addEventListener('input',()=>count.textContent=String(field.value.length));
 button.addEventListener('click',async()=>{const message=field.value.trim();if(!message){status.textContent='先寫下一句想分享的心情吧。';field.focus();return}button.disabled=true;status.textContent='正在把你的心情放上留言牆…';
-try{const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'wallCreate',message,color:'n1',paper:'torn',x:.1+Math.random()*.72,y:.08+Math.random()*.55,decorations:[]}),redirect:'follow'});const data=await response.json();if(!response.ok||data.success===false)throw new Error(data.message||'張貼失敗');const item=data.note||data;if(item.id&&data.ownerToken){const tokens=JSON.parse(localStorage.getItem('cellWallOwnerTokens')||'{}');tokens[String(item.id)]=data.ownerToken;localStorage.setItem('cellWallOwnerTokens',JSON.stringify(tokens))}status.textContent='已成功張貼！正在為你打開心情留言牆…';window.location.href='message-wall.html?from=checkin#wall';
+try{const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'wallCreate',message,color:'n1',paper:selectedPaper,x:.1+Math.random()*.72,y:.08+Math.random()*.55,decorations:[]}),redirect:'follow'});const data=await response.json();if(!response.ok||data.success===false)throw new Error(data.message||'張貼失敗');const item=data.note||data;if(item.id&&data.ownerToken){const tokens=JSON.parse(localStorage.getItem('cellWallOwnerTokens')||'{}');tokens[String(item.id)]=data.ownerToken;localStorage.setItem('cellWallOwnerTokens',JSON.stringify(tokens))}status.textContent='已成功張貼！正在為你打開心情留言牆…';window.location.href='message-wall.html?from=checkin#wall';
 }catch(error){status.textContent='目前無法張貼，請稍後再試。你的文字仍保留在這裡。';button.disabled=false}});
 })();
 </script>
