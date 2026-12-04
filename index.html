@@ -78,6 +78,13 @@ section.content{padding:110px 8vw}.section-head{display:flex;justify-content:spa
 #homeMoodMessage.paper-kraft{background-color:#c9a77e}
 #homeMoodMessage.paper-spiral{background-image:radial-gradient(circle at 8px 8px,#b99b7880 0 2px,transparent 2.7px)}
 #homeMoodMessage.paper-clip{border-top:5px solid #b99b78}
+</style><style>
+/* Messages from the wall gently appear when the homepage opens */
+#homepageMessageLayer{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.homepage-floating-message{position:absolute;max-width:min(34vw,330px);padding:10px 15px;border-radius:14px;background:rgba(255,252,246,.82);border:1px solid rgba(137,148,122,.24);box-shadow:0 8px 24px rgba(73,70,63,.08);color:#625D53;font-size:clamp(.72rem,1.25vw,.98rem);line-height:1.7;white-space:normal;overflow-wrap:anywhere;opacity:0;animation:homepageNoteDrift 6.8s ease both}
+@keyframes homepageNoteDrift{0%{opacity:0;transform:translate3d(0,18px,0) rotate(-2deg) scale(.96)}14%{opacity:.88}75%{opacity:.82}100%{opacity:0;transform:translate3d(12px,-38px,0) rotate(2deg) scale(1.02)}}
+@media(max-width:600px){.homepage-floating-message{max-width:43vw;padding:8px 10px;font-size:.7rem}.homepage-floating-message:nth-child(even){max-width:38vw}}
+@media(prefers-reduced-motion:reduce){.homepage-floating-message{animation:none;opacity:.82}}
 </style></head>
 <body><div aria-hidden="true" id="readingProgress"></div><button aria-label="返回頂端" id="backTop">↑</button>
 <header class="nav" id="nav">
