@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3ebdd">
+<title>CELL｜留言管理</title>
+<style>
+:root{--bg:#f3ebdd;--paper:#fbf7f0;--ink:#51483e;--muted:#887d6e;--line:#e2d5c3;--accent:#bd8950;--danger:#a94e42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","PingFang TC",sans-serif}
+header{padding:20px 5vw;background:#f8f2e9;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;letter-spacing:.18em;color:var(--ink);text-decoration:none}.back{color:var(--ink);text-decoration:none;font-size:.9rem}
+main{max-width:900px;margin:48px auto;padding:0 18px}.eyebrow{font-size:.7rem;letter-spacing:.2em;color:#98734a;font-weight:800}
+h1{font:500 clamp(2rem,5vw,3rem) Georgia,"Noto Serif TC",serif;margin:10px 0}
+.sub{color:var(--muted);line-height:1.8;margin:0 0 28px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 30px #594a3410}
+label{display:block;font-size:.85rem;font-weight:700;margin-bottom:8px}
+input{width:100%;padding:13px 14px;border:1px solid #d9cbb9;border-radius:10px;background:white;font-size:1rem;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.primary{border:0;border-radius:28px;background:#d99b50;color:#382f24;padding:12px 22px;font-weight:800;margin-top:14px}
+.secondary{border:1px solid #d8c8b4;background:#fffaf2;color:var(--ink);border-radius:24px;padding:9px 16px}
+.danger{border:1px solid #d9aaa3;background:#fff7f5;color:var(--danger);border-radius:22px;padding:8px 14px;font-size:.82rem}
+.status{min-height:24px;margin-top:12px;color:#6c785e;font-size:.88rem}.hidden{display:none!important}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
+.count{color:var(--muted);font-size:.85rem}
+.list{display:grid;gap:12px}.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-family:"Noto Serif TC",serif;font-size:1rem}
+.meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.75rem;margin-top:10px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #0001}
+.empty{text-align:center;padding:38px 16px;color:var(--muted);background:#faf6ef;border-radius:14px}
+.note{font-size:.8rem;color:var(--muted);line-height:1.7;margin-top:20px}
+@media(max-width:560px){main{margin:30px auto}.panel{padding:18px}.item{grid-template-columns:1fr}.item .danger{justify-self:end}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">CELL.</a><a class="back" href="message-wall.html">返回留言牆</a></header>
+<main>
+<div class="eyebrow">PRIVATE ADMIN AREA</div>
+<h1>心意留言管理</h1>
+<p class="sub">只有管理員可以查看與管理公開便利貼。刪除採用隱藏方式，留言不會從試算表永久移除。</p>
+<section class="panel" id="loginPanel">
+<label for="password">管理員密碼</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="輸入管理員密碼">
+<button class="primary" id="login">登入管理</button>
+<div class="status" id="loginStatus" role="status"></div>
+</section>
+<section id="manager" class="hidden">
+<div class="toolbar"><div><strong>目前公開留言</strong><div class="count" id="count">0 則留言</div></div><button class="secondary" id="refresh">重新整理</button></div>
+<div class="list" id="list"></div>
+<p class="note">刪除後，留言會從留言牆與首頁粒子留言讀取結果中隱藏。若首頁仍顯示舊畫面，請重新整理首頁。</p>
+<button class="secondary" id="logout">登出管理員</button>
+</section>
+</main>
+<script>
+const API_URL="https://script.google.com/macros/s/AKfycby1sJABpDelb0P-3EbCvOcRV1dRYO7LZlJRkASUuvQG2rCM1YEpqvtoqFgrjXfRgpu71Q/exec";
+const passwordInput=document.getElementById('password');
+const loginPanel=document.getElementById('loginPanel');
+const manager=document.getElementById('manager');
+const loginStatus=document.getElementById('loginStatus');
+const list=document.getElementById('list');
+const count=document.getElementById('count');
+let adminPassword='';
+const colors={n1:'#f4dfa7',n2:'#ead5c0',n3:'#dce2d2',n4:'#f0c8d0',n5:'#eee8d8'};
+async function api(payload){
+ const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'});
+ const data=await res.json();
+ if(!res.ok||data.success!==true)throw new Error(data.message||'連線失敗，請稍後再試');
+ return data;
+}
+function render(items){
+ list.replaceChildren();count.textContent=items.length+' 則留言';
+ if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='目前沒有公開中的便利貼。';list.append(empty);return}
+ items.forEach(item=>{
+  const card=document.createElement('article');card.className='item';
+  const content=document.createElement('div');
+  const message=document.createElement('div');message.className='message';message.textContent=item.message||'';
+  const meta=document.createElement('div');meta.className='meta';
+  const dot=document.createElement('span');dot.className='dot';dot.style.background=colors[item.color]||colors.n1;
+  const colorName={n1:'奶油黃',n2:'奶茶杏',n3:'鼠尾草綠',n4:'淡粉色',n5:'米白'}[item.color]||'便利貼';
+  const info=document.createElement('span');info.textContent=colorName+' · '+(item.paper||'一般紙張');
+  const time=document.createElement('span');time.textContent=item.time||'';
+  meta.append(dot,info,time);content.append(message,meta);
+  const del=document.createElement('button');del.className='danger';del.textContent='刪除留言';
+  del.onclick=async()=>{
+   if(!confirm('確定要隱藏這則留言嗎？它將不再顯示於首頁與留言牆。'))return;
+   del.disabled=true;del.textContent='處理中…';
+   try{await api({type:'wallDelete',id:item.id,adminPassword});await loadMessages()}
+   catch(err){alert(err.message);del.disabled=false;del.textContent='刪除留言'}
+  };
+  card.append(content,del);list.append(card);
+ });
+}
+async function loadMessages(){
+ count.textContent='正在讀取…';
+ try{const data=await api({type:'adminList',adminPassword});render(data.messages||[])}
+ catch(err){if(err.message.includes('管理員密碼')){logout();loginStatus.textContent=err.message}else{count.textContent=err.message}}
+}
+document.getElementById('login').onclick=async()=>{
+ adminPassword=passwordInput.value;
+ if(!adminPassword){loginStatus.textContent='請先輸入管理員密碼。';return}
+ loginStatus.textContent='正在驗證…';
+ try{const data=await api({type:'adminList',adminPassword});loginPanel.classList.add('hidden');manager.classList.remove('hidden');render(data.messages||[])}
+ catch(err){adminPassword='';loginStatus.textContent=err.message;passwordInput.value=''}
+};
+passwordInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('login').click()});
+document.getElementById('refresh').onclick=loadMessages;
+function logout(){adminPassword='';passwordInput.value='';manager.classList.add('hidden');loginPanel.classList.remove('hidden');loginStatus.textContent='已登出。'}
+document.getElementById('logout').onclick=logout;
+</script>
+</body></html>
